@@ -1,0 +1,18 @@
+package fr.rourou.tierlistcleanarchi.domain.auth;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.UUID;
+
+@AllArgsConstructor
+@Getter
+@Setter
+public class User {
+    private UUID id;
+    private String email;
+    private String username;
+    private String password;
+    private UserRole role;
+}

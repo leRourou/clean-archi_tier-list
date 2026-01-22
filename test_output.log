@@ -1,0 +1,183 @@
+Starting a Gradle Daemon, 1 busy Daemon could not be reused, use --status for details
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName UP-TO-DATE
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-01-16T14:06:04.852+01:00  INFO 24488 --- [TierListCleanArchi] [           main] f.r.t.TierListCleanArchiApplication      : Starting TierListCleanArchiApplication using Java 21.0.7 with PID 24488 (C:\Users\axelr\IdeaProjects\TierListCleanArchi\build\classes\java\main started by axelr in C:\Users\axelr\IdeaProjects\TierListCleanArchi)
+2026-01-16T14:06:04.859+01:00  INFO 24488 --- [TierListCleanArchi] [           main] f.r.t.TierListCleanArchiApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-01-16T14:06:06.381+01:00  INFO 24488 --- [TierListCleanArchi] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16T14:06:06.544+01:00  INFO 24488 --- [TierListCleanArchi] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 140 ms. Found 3 JPA repository interfaces.
+2026-01-16T14:06:07.730+01:00  INFO 24488 --- [TierListCleanArchi] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8000 (http)
+2026-01-16T14:06:07.768+01:00  INFO 24488 --- [TierListCleanArchi] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-16T14:06:07.768+01:00  INFO 24488 --- [TierListCleanArchi] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-16T14:06:07.912+01:00  INFO 24488 --- [TierListCleanArchi] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2967 ms
+2026-01-16T14:06:08.261+01:00  INFO 24488 --- [TierListCleanArchi] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-16T14:06:08.411+01:00  INFO 24488 --- [TierListCleanArchi] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-16T14:06:09.536+01:00  INFO 24488 --- [TierListCleanArchi] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-16T14:06:09.616+01:00  INFO 24488 --- [TierListCleanArchi] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-16T14:06:09.919+01:00  INFO 24488 --- [TierListCleanArchi] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@12723c5d
+2026-01-16T14:06:09.934+01:00  INFO 24488 --- [TierListCleanArchi] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-16T14:06:10.026+01:00  WARN 24488 --- [TierListCleanArchi] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-16T14:06:10.090+01:00  INFO 24488 --- [TierListCleanArchi] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/clean_archi]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.0
+	Default catalog/schema: clean_archi/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-16T14:06:12.483+01:00  INFO 24488 --- [TierListCleanArchi] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    set client_min_messages = WARNING
+Hibernate: 
+    alter table if exists tierlist 
+       drop constraint if exists FK71eo1me7t8ln9yw6xradrxb07
+Hibernate: 
+    alter table if exists tierlistitem 
+       drop constraint if exists FK3qfulir39n0p4kman25lr6ugx
+Hibernate: 
+    alter table if exists tierlistitem 
+       drop constraint if exists FKjnxucllhrgsecxbyrhiqv4fkf
+Hibernate: 
+    alter table if exists tierlistuser 
+       drop constraint if exists FKoifqijbc82bb5poj47rejix7s
+Hibernate: 
+    drop table if exists logo cascade
+Hibernate: 
+    drop table if exists tierlist cascade
+Hibernate: 
+    drop table if exists tierlistitem cascade
+Hibernate: 
+    drop table if exists tierlistuser cascade
+Hibernate: 
+    create table logo (
+        id uuid not null,
+        nom varchar(255),
+        source_image_url varchar(255),
+        store_image_key varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table tierlist (
+        id uuid not null,
+        user_id uuid unique,
+        pdfurl varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table tierlistitem (
+        id uuid not null,
+        logo_id uuid,
+        tierlist_id uuid,
+        tier varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table tierlistuser (
+        id uuid not null,
+        tierlist_id uuid unique,
+        role varchar(50) not null check ((role in ('USER','ADMIN'))),
+        email varchar(255),
+        password varchar(255),
+        username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists tierlist 
+       add constraint FK71eo1me7t8ln9yw6xradrxb07 
+       foreign key (user_id) 
+       references tierlistuser
+Hibernate: 
+    alter table if exists tierlistitem 
+       add constraint FK3qfulir39n0p4kman25lr6ugx 
+       foreign key (logo_id) 
+       references logo
+Hibernate: 
+    alter table if exists tierlistitem 
+       add constraint FKjnxucllhrgsecxbyrhiqv4fkf 
+       foreign key (tierlist_id) 
+       references tierlist
+Hibernate: 
+    alter table if exists tierlistuser 
+       add constraint FKoifqijbc82bb5poj47rejix7s 
+       foreign key (tierlist_id) 
+       references tierlist
+2026-01-16T14:06:12.652+01:00  INFO 24488 --- [TierListCleanArchi] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16T14:06:12.801+01:00  INFO 24488 --- [TierListCleanArchi] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-16T14:06:14.073+01:00  WARN 24488 --- [TierListCleanArchi] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-16T14:06:15.246+01:00  WARN 24488 --- [TierListCleanArchi] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-01-16T14:06:15.250+01:00  INFO 24488 --- [TierListCleanArchi] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+Hibernate: 
+    set client_min_messages = WARNING
+Hibernate: 
+    alter table if exists tierlist 
+       drop constraint if exists FK71eo1me7t8ln9yw6xradrxb07
+Hibernate: 
+    alter table if exists tierlistitem 
+       drop constraint if exists FK3qfulir39n0p4kman25lr6ugx
+Hibernate: 
+    alter table if exists tierlistitem 
+       drop constraint if exists FKjnxucllhrgsecxbyrhiqv4fkf
+Hibernate: 
+    alter table if exists tierlistuser 
+       drop constraint if exists FKoifqijbc82bb5poj47rejix7s
+Hibernate: 
+    drop table if exists logo cascade
+Hibernate: 
+    drop table if exists tierlist cascade
+Hibernate: 
+    drop table if exists tierlistitem cascade
+Hibernate: 
+    drop table if exists tierlistuser cascade
+2026-01-16T14:06:15.283+01:00  INFO 24488 --- [TierListCleanArchi] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-16T14:06:15.293+01:00  INFO 24488 --- [TierListCleanArchi] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-16T14:06:15.315+01:00  INFO 24488 --- [TierListCleanArchi] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-01-16T14:06:15.345+01:00 ERROR 24488 --- [TierListCleanArchi] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8000 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8000 or configure this application to listen on another port.
+
+
+> Task :bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':bootRun'.
+> Process 'command 'C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 36s
+4 actionable tasks: 1 executed, 3 up-to-date
