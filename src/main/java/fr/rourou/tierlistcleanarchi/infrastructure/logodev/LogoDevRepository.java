@@ -1,5 +1,6 @@
 package fr.rourou.tierlistcleanarchi.infrastructure.logodev;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -14,12 +15,17 @@ import java.util.List;
 @Service
 public class LogoDevRepository {
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private final String apiKey;
+
+    public LogoDevRepository(@Value("${logodev.api-key}") String apiKey) {
+        this.apiKey = apiKey;
+    }
 
     private HttpRequest getSearchLogoApiRequest(String domain) {
         return HttpRequest.newBuilder()
                 .uri(URI.create("https://api.logo.dev/search?q=:" + domain))
                 .header("Accept", "application/json")
-                .header("Authorization", "Bearer sk_WSUA06iXSSyysXtbu820Vg")
+                .header("Authorization", "Bearer " + apiKey)
                 .GET()
                 .build();
     }
